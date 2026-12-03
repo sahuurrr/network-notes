@@ -1,31 +1,90 @@
-site_name: Glenn's Networking Notes
-site_description: Networking, CCNA and Infrastructure Knowledge Base
+site_name: Network Notes
+site_description: An independent technical knowledge library covering networking, system administration, data center, cloud infrastructure, IT security, and AI.
+
+site_url: https://notes.glennk.my.id/
 
 theme:
   name: material
   language: en
 
   features:
-    - navigation.instant
+    # navigation.instant dinonaktifkan karena tidak kompatibel
+    # dengan language switcher mkdocs-static-i18n.
     - navigation.sections
     - navigation.top
+    - navigation.tracking
+    - navigation.indexes
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.code.annotate
 
   palette:
     - scheme: default
       primary: indigo
       accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
 
     - scheme: slate
       primary: indigo
       accent: cyan
       toggle:
-        icon: material/weather-night
-        name: Dark mode
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+
+        - locale: id
+          name: Bahasa Indonesia
+          build: true
+          nav_translations:
+            Home: Beranda
+            Networking: Jaringan
+            Overview: Ringkasan
+            Fundamentals: Dasar-Dasar Jaringan
+            Switching: Switching
+            "System Administration": Administrasi Sistem
+            "Data Center": Pusat Data
+            "Cloud & Infrastructure": Cloud & Infrastruktur
+            "IT Security": Keamanan TI
+            "AI & Machine Learning": AI & Machine Learning
 
 nav:
   - Home: index.md
-  - Networking Fundamentals: fundamentals.md
-  - Switching: switching.md
+  - Networking:
+      - Overview: networking/index.md
+      - Fundamentals: networking/fundamentals.md
+      - Switching: networking/switching.md
+  - System Administration:
+      - Overview: system-administration/index.md
+  - Data Center:
+      - Overview: data-center/index.md
+  - Cloud & Infrastructure:
+      - Overview: cloud-infrastructure/index.md
+  - IT Security:
+      - Overview: it-security/index.md
+  - AI & Machine Learning:
+      - Overview: ai-machine-learning/index.md
+
+extra_css:
+  - assets/stylesheets/extra.css

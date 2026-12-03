@@ -2,6 +2,8 @@ FROM squidfunk/mkdocs-material:9 AS builder
 
 WORKDIR /docs
 
+RUN pip install --no-cache-dir "mkdocs-static-i18n==1.3.1"
+
 COPY mkdocs.yml .
 COPY docs/ ./docs/
 
